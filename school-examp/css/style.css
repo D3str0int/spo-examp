@@ -1,0 +1,705 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background:
+      radial-gradient(circle at 10% 20%, rgba(216, 180, 254, 0.4) 0%, transparent 35%),
+      radial-gradient(circle at 90% 80%, rgba(147, 197, 253, 0.4) 0%, transparent 40%),
+      radial-gradient(circle at 40% 60%, rgba(196, 181, 253, 0.3) 0%, transparent 45%),
+      radial-gradient(circle at 70% 30%, rgba(167, 139, 250, 0.25) 0%, transparent 50%),
+      #f4f6fb;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1e293b;
+  padding: 12px 20px;
+}
+
+#app {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.page {
+  display: none;
+  text-align: center;
+  animation: fadeUp 0.35s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════ ВЕРХНИЙ БЛОК ══════════ */
+.hero-section {
+  background: rgba(235, 240, 255, 0.55);   /* был просто белый, теперь с синевой */
+  backdrop-filter: blur(14px);
+  border-radius: 36px;
+  padding: 28px 32px 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 12px 40px rgba(37, 99, 235, 0.08);  /* синеватая тень */
+  border: 1px solid rgba(37, 99, 235, 0.15);
+}
+
+.hero-icon {
+  margin-bottom: 24px;
+  display: inline-block;
+}
+
+.hero-icon img,
+.hero-icon svg {
+  filter: drop-shadow(0 4px 6px rgba(37, 99, 235, 0.2));
+}
+
+h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 28px;
+  color: #1e293b;
+  letter-spacing: -0.5px;
+}
+
+/* Колонки */
+.home-content-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.home-left {
+  flex: 1 1 380px;
+  display: flex;
+  align-items: center;
+}
+
+.home-right {
+  flex: 1 1 360px;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+/* Описание – без фона */
+.site-description {
+  background: none;
+  backdrop-filter: none;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #334155;
+  font-size: 5.4rem !important;
+  line-height: 1.7;
+  border: none;
+  text-align: left;
+  letter-spacing: 0.3px;
+  font-weight: 500;
+  height: auto;
+}
+
+.site-description p {
+  font-size: 1.4rem !important;
+  line-height: 1.4;
+  color: #334155;
+}
+
+/* Цитата – в стеклянной плашке */
+.motivation-block {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 24px;
+  padding: 20px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  text-align: center;
+  height: 100%;
+  width: 100%;
+}
+
+.teacher-img {
+  margin-bottom: 12px;
+  background: rgba(37, 99, 235, 0.06);
+  border-radius: 50%;
+  padding: 14px;
+}
+
+.quote {
+  font-style: italic;
+  color: #334155;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  position: relative;
+  padding: 0 8px;
+}
+
+.quote-icon {
+  font-size: 2rem;
+  color: #2563eb;
+  font-style: normal;
+  display: block;
+  margin-bottom: 4px;
+  opacity: 0.7;
+}
+
+/* ══════════ НИЖНИЙ БЛОК ══════════ */
+.tasks-section {
+  /* фон наследуется от body – прозрачный */
+  padding-top: 10px;
+}
+
+.subtitle {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  backdrop-filter: none;
+  display: inline-block;
+  padding: 14px 42px;
+  border-radius: 50px;
+  margin-bottom: 42px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.35), 0 0 0 2px rgba(255, 255, 255, 0.3);
+  transition: none;
+  transform: none;
+  border: none;
+  opacity: 0.9;
+}
+
+.subtitle:hover {
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.35), 0 0 0 2px rgba(255, 255, 255, 0.3);
+  transform: none;
+}
+
+/* Карточки (без изменений) */
+.card-container {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 24px;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.task-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 65px 20px 20px;
+  flex: 0 0 280px;
+  min-width: 200px;
+  max-width: 300px;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.06), 0 0 0 1px rgba(37, 99, 235, 0.08);  /* лёгкая синяя обводка */
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  border: 2px solid transparent;   /* это свойство можно оставить, но фактическая обводка через box-shadow */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.task-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(37, 99, 235, 0.18), 0 0 0 2px #2563eb;  /* при наведении обводка становится ярче */
+  border-color: transparent;  /* чтобы не двоилось */
+}
+
+.task-card .num {
+  font-size: 4.2rem;
+  font-weight: 900;
+  color: #2563eb;
+  opacity: 0.12;
+  position: absolute;
+  top: 6px;
+  right: 12px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.task-card h2 {
+  font-size: 1.6rem !important;
+  font-weight: 700;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+  color: #0f172a;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  text-overflow: clip;
+  padding: 0;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.task-card p {
+  font-size: 0.8rem;
+  color: #475569;
+  position: relative;
+  z-index: 1;
+  line-height: 1.4;
+  padding: 0;
+}
+
+.task-card:hover h2 {
+  color: #1d4ed8;
+}
+
+/* Страницы заданий */
+.page h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #0f172a;
+}
+
+.page p {
+  font-size: 1.1rem;
+  color: #475569;
+  margin-bottom: 20px;
+}
+
+.back-btn {
+  margin-top: 24px;
+  padding: 12px 28px;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.back-btn:hover {
+  background: #1d4ed8;
+  transform: scale(1.03);
+}
+
+.back-btn:active {
+  transform: scale(0.97);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .home-content-row {
+    flex-direction: column;
+  }
+  .home-left,
+  .home-right {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: 2rem;
+  }
+  .task-card {
+    flex: 1 1 160px;
+    min-width: 160px;
+    max-width: 100%;
+  }
+}
+
+/* Панель переключения заданий */
+.task-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.task-nav-btn {
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.7);
+  border: 2px solid rgba(37, 99, 235, 0.3);
+  color: #1e293b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.task-nav-btn.active,
+.task-nav-btn:disabled {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: #fff;
+  border-color: transparent;
+  cursor: default;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.task-nav-btn:not(:disabled):hover {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: #2563eb;
+  transform: translateY(-2px);
+}
+
+a.task-card,
+a.task-card:link,
+a.task-card:visited,
+a.task-card:hover,
+a.task-card:active {
+  text-decoration: none;
+}
+
+/* ══════════ СТРАНИЦА ЗАДАНИЯ (task23 и аналоги) ══════════ */
+
+/* Обёртка */
+.task-page-wrapper {
+  text-align: center;
+  padding: 0 10px 30px 10px;
+}
+
+.task-page-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 30px 0;
+  color: #0f172a;
+}
+
+/* Шапка */
+.task-page-header {
+    position: relative;       /* не закреплена при прокрутке */
+    top: 0;
+    z-index: 100;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-top: -12px;
+    background: rgba(235, 240, 255, 0.55);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.05);
+    padding: 12px 0;
+    box-sizing: border-box;
+    border-radius: 0 0 24px 24px;
+  }
+
+.header-inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.header-back-btn {
+  position: absolute;
+  left: -155px;                /* уводит левее, компенсируя padding родителя */
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-block;
+  padding: 8px 18px;
+  background: transparent;
+  color: #2563eb !important;
+  border: 2px solid rgba(37, 99, 235, 0.3);
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none !important;
+  transition: background 0.2s ease;
+  white-space: nowrap;
+}
+
+.header-back-btn:hover {
+  background: rgba(37, 99, 235, 0.08);
+  color: #1e3a8a !important;
+}
+
+/* Панель переключения заданий */
+.task-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex-grow: 1;
+  margin: 0 10px;
+}
+
+.task-nav-btn {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.7);
+  border: 2px solid rgba(37, 99, 235, 0.3);
+  color: #1e293b;
+  text-decoration: none !important;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.task-nav-btn.active,
+.task-nav-btn:disabled {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+  cursor: default;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.task-nav-btn.active:hover,
+.task-nav-btn.active:focus,
+.task-nav-btn:disabled:hover {
+  background: #2563eb !important;
+  color: #fff !important;
+  border-color: #2563eb !important;
+  transform: none !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3) !important;
+  cursor: default;
+  transition: none !important;
+  pointer-events: none;   /* на всякий случай – клики не нужны */
+}
+
+.task-nav-btn:not(:disabled):hover {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: #2563eb;
+  transform: translateY(-2px);
+}
+
+/* Контейнер задач */
+.problems-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+/* Карточка задачи */
+.problem-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 0;
+  width: 100%;
+  max-width: 66.66%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(37, 99, 235, 0.15);
+  text-align: left;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* Тело задачи – синяя полоска */
+.problem-body {
+  padding: 24px 28px 20px;
+  border-left: 5px solid #2563eb;
+  border-bottom-left-radius: 14px;
+}
+
+.problem-body h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.problem-body h3::before {
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.problem-body p {
+  font-size: 1rem;
+  color: #334155;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+/* Строка с полем и кнопкой */
+.answer-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.answer-input {
+  flex: 1 1 auto;
+  min-width: 120px;
+  padding: 10px 14px;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border 0.2s ease;
+  text-align: left;
+}
+
+.answer-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Кнопка "Проверить ответ" */
+.check-btn {
+  flex-shrink: 0;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.3px;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+}
+
+.check-btn:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Сообщение о результате */
+.result-msg {
+  flex-shrink: 0;
+  min-width: 200px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.result-msg.correct {
+  color: #16a34a;
+}
+
+.result-msg.wrong {
+  color: #dc2626;
+}
+
+/* Блок решения */
+.problem-card .solution {
+  margin: 0;
+  padding: 20px 28px;
+  background: #f8fafc;
+  border-top: 1px solid rgba(37, 99, 235, 0.15);
+  text-align: left;
+}
+
+.solution h4 {
+  color: #2563eb;
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
+
+.solution pre {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+  margin-top: 6px;
+}
+
+.solution code {
+  font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  color: #1e293b;
+}
+
+/* Ответ в решении */
+.solution-answer {
+  margin-top: 16px;
+  padding: 10px 16px;
+  background: #eff6ff;
+  border-left: 4px solid #2563eb;
+  color: #1e3a8a;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  text-align: left;
+}
+
+/* Кнопка "на главную" внизу (если используется) */
+.back-btn {
+  margin-top: 24px;
+  padding: 12px 28px;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  display: inline-block;
+  text-decoration: none !important;
+}
+
+.back-btn:hover {
+  background: #1d4ed8;
+  transform: scale(1.03);
+}
+
+.back-btn:active {
+  transform: scale(0.97);
+}
+
+.problem-image {
+  display: block;           /* чтобы отступы работали как у блочного элемента */
+  max-width: 100%;          /* на мобильных картинка не выйдет за край */
+  height: auto;             /* сохраняет пропорции */
+  margin: 16px 0;           /* отступы сверху и снизу */
+  border-radius: 8px;       /* скругление (по желанию) */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08); /* лёгкая тень */
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .home-content-row {
+    flex-direction: column;
+  }
+  .home-left,
+  .home-right {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: 2rem;
+  }
+  .task-card {
+    flex: 1 1 160px;
+    min-width: 160px;
+    max-width: 100%;
+  }
+  .problem-card {
+    max-width: 92%;
+  }
+}
